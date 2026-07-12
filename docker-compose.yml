@@ -1,0 +1,32 @@
+services:
+#  app:
+#    build: .
+#    ports:
+#      - "3000:3000"
+#    environment:
+#      DATABASE_HOST: db
+#      DATABASE_PORT: 5432
+#      DATABASE_USER: postgres
+#      DATABASE_PASSWORD: postgres
+#      DATABASE_NAME: en2h_booking
+#      JWT_SECRET: replace_with_a_long_random_secret
+#      JWT_EXPIRES_IN: 1h
+#      JWT_REFRESH_EXPIRES_IN: 7d
+#      PORT: 3000
+#      NODE_ENV: production
+#    depends_on:
+#      - db
+
+  db:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: en2h_booking
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
